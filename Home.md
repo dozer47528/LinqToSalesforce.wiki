@@ -2,11 +2,11 @@ Welcome to the LinqToSalesforce wiki!
 
 this is a google translate of the only known documentation of this project from chinese:
 
-##Hammer and nail
+## Hammer and nail
 
 In the hands of a hammer, everything in front of all become a nail ...
 
-LINQ on the hands, wanted to convert everything into LINQ. The Salesforce API is no exception .
+[LINQ])http://msdn.microsoft.com/library/bb397926.aspx) on the hands, wanted to convert everything into LINQ. The [Salesforce](http://www.salesforce.com/) API is no exception .
 
 Salesforce API call method is fairly simple, can automatically generate entities, but the following shortcomings:
 
@@ -15,7 +15,7 @@ Salesforce API call method is fairly simple, can automatically generate entities
 
 In short, I would like to Salesforce API query statement into LINQ query form, is feasible?
 
-##Research
+## Research
 
 If the Internet has a good framework can be used, why should write their own?
 
@@ -35,9 +35,9 @@ So still give up.
 
 And these frameworks are charged, are too heavyweight, so it is a write their own bar.
 
-##Implementing Linq To Salesforce yourself
+## Implementing Linq To Salesforce yourself
 
-Linq To Salesforce to achieve their most critical is to convert the expression tree SOQL:
+Linq To Salesforce to achieve their most critical is to convert the expression [tree](http://msdn.microsoft.com/library/bb397951.aspx) SOQL:
 
     var result = Query<Contract>() .Where(c => c.CreatedDate > DateTime.Now.AddMonths(-1)) .ToList(); // SELECT Id FROM Contract WHERE CreatedDate > 20120801T00:00:00.000Z
 
@@ -76,7 +76,7 @@ The incoming SOQL are already resolved SOQL , the first method is used to return
 
 The project's LinqToSalesforce.Test / SalesforceQuery / SalesforceProviderSample.cs is an instance of the code.
 
-###Use Step 2:
+### Use Step 2:
 
 Create IQueryable Object:
 
@@ -87,7 +87,7 @@ Next, call the LINQ method directly on this object:
  
     var result = Query<Contract>() .Where(c => c.CreatedDate > DateTime.Now.AddMonths(-1)) .ToList();
  
-####Precautions:
+### Precautions:
 
 * When `SalesforceProviderBase<T>` the `GetEnumerable` method in `SalesforceProviderBase<T>` , please note that all data is retrieved using iterator mode, since Salesforce will only return 200 data by default.
 * SOQL not a join query, if you want to query the `[SELECT Accoint.Name From Contract]` object, SOQL is achieved: `[SELECT Accoint.Name From Contract]` , and in Linq To Salesforce, this query may be a bit cumbersome, the specific reference to the test project SelectRelatedTest test.
