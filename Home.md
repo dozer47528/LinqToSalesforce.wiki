@@ -6,7 +6,7 @@ this is a google translate of the only known documentation of this project from 
 
 In the hands of a hammer, everything in front of all become a nail ...
 
-[LINQ])http://msdn.microsoft.com/library/bb397926.aspx) on the hands, wanted to convert everything into LINQ. The [Salesforce](http://www.salesforce.com/) API is no exception .
+[LINQ](http://msdn.microsoft.com/library/bb397926.aspx) on the hands, wanted to convert everything into LINQ. The [Salesforce](http://www.salesforce.com/) API is no exception .
 
 Salesforce API call method is fairly simple, can automatically generate entities, but the following shortcomings:
 
