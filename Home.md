@@ -53,7 +53,7 @@ There is also an example project in the first article:
 
 Http://iqtoolkit.codeplex.com/
 
-##My Linq To Salesforce
+## My Linq To Salesforce
 
 My project has been posted to Github: https://github.com/dozer47528/LinqToSalesforce
 Framework Content brief introduction:
@@ -66,7 +66,7 @@ Framework Content brief introduction:
 
 Note: Why is `SalesforceProviderBase` abstract class, but also need to manually `SalesforceProviderBase` ? Because Salesforce APIs are generated using strongly typed WSDL , they are not uniform, and each organization has its own WSDL file, so if there is no uniform query method and object, I can not implement it in the framework. However, my Test project gives an example of an implementation that is very simple.
 
-###Use Step 1:
+### Use Step 1:
 
 Inherit `SalesforceProviderBase<T>` , to achieve their own `SalesforceProvider<T>` , here need to rewrite 2 methods:
 
@@ -94,7 +94,7 @@ Next, call the LINQ method directly on this object:
 * What is the `SelectTypeEnum` when creating the query object? Because the specificity of Salesforce (no `Select *` , no `join` ), I default to provide four query query mode: the default query Id field and then call the Select method when using the Select class content; the default query Id field and then call Select Method of the time to add the class in the Select (default); default query after all the fields and then call the Select method when using the Select class in the class; default query after all the fields and then call the Select method to add the Select class The
 * Do not compare `DateTime` types with `DateTime` types in Salesforce because there are no date types in .NET, so they are converted to `DateTime`. But in SOQL , their format is not the same. So if you want to use the date type as a filter, use the `SalesforceDate` object. 
 
-##function list:
+## function list:
 
 * Supports Select Association objects
 * Support First, FirstOrDefault, Single, SingleOrDefault method
