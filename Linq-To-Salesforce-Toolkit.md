@@ -49,6 +49,7 @@ Can be very convenient to cope with the addition and deletion of the check!
 Lazy, in order to let you feel the powerful features of LinqToSalesforce, remove the direct download after the trouble, I posted directly under the test class it
 
 Various functional points are shown in each method.
+
     [TestClass]
     public class SalesforceQueryTest
     {
